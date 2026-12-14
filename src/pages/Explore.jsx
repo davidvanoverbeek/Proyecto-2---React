@@ -1,129 +1,75 @@
 import { useState, useEffect } from 'react';
-
-import { searchMovies, getPopularMovies } from '../services/movieService';
-
-import MovieGrid from '../components/MovieGrid';
+import { getPopularMovies, searchMovies } from '../services/movieService';
 import SearchBar from '../components/SearchBar';
+import MovieGrid from '../components/MovieGrid';
 import Loader from '../components/Loader';
 
 function Explore() {
-
-  const [query, setQuery] = useState('');
   const [movies, setMovies] = useState([]);
-
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
-
   const [searched, setSearched] = useState(false);
 
-  // Cargar películas populares inicialmente
   useEffect(() => {
-
-    const fetchMovies = async () => {
-
+    const fetchPopularMovies = async () => {
       try {
+        setLoading(true);
+        setError(null);
 
         const data = await getPopularMovies();
-
         setMovies(data.results);
-
       } catch (error) {
-
         setError(error.message);
-
       } finally {
-
         setLoading(false);
-
       }
-
     };
 
-    fetchMovies();
-
+    fetchPopularMovies();
   }, []);
 
-  // Buscar películas
-  const handleSearch = async () => {
-
-    if (!query.trim()) {
-      return;
-    }
-
+  const handleSearch = async (query) => {
     try {
-
       setLoading(true);
       setError(null);
       setSearched(true);
 
       const data = await searchMovies(query);
-
       setMovies(data.results);
-
     } catch (error) {
-
       setError(error.message);
-
     } finally {
-
       setLoading(false);
-
     }
-
   };
 
   return (
+    <section className="page-container">
+      <h1>Explorar películas</h1>
 
-    <section className="explore-page">
+      <p>Encuentra tu próxima película favorita.</p>
 
-      <div className="explore-header">
+      <SearchBar onSearch={handleSearch} />
 
-        <h1>Explora películas</h1>
+      {loading && <Loader />}
 
-        <p>
-          Encuentra tu próxima película favorita.
-        </p>
+      {error && <p className="error-message">{error}</p>}
 
-        <SearchBar
-          query={query}
-          setQuery={setQuery}
-          onSearch={handleSearch}
-        />
-
-      </div>
-
-      <div className="movies-section">
-
-        <h2>
-          {searched ? 'Resultados de búsqueda' : 'Películas populares'}
-        </h2>
-
-        {loading ? (
-
-          <Loader />
-
-        ) : error ? (
-
-          <p className="error-message">{error}</p>
-
-        ) : movies.length > 0 ? (
+      {!loading && !error && movies.length > 0 && (
+        <>
+          <h2>
+            {searched ? 'Resultados de búsqueda' : 'Películas populares'}
+          </h2>
 
           <MovieGrid movies={movies} />
+        </>
+      )}
 
-        ) : (
-
-          <p className="no-results">
-            No hemos encontrado películas.
-          </p>
-
-        )}
-
-      </div>
-
+      {!loading && !error && movies.length === 0 && (
+        <p>No se han encontrado películas.</p>
+      )}
     </section>
-
   );
-
 }
 
 export default Explore;

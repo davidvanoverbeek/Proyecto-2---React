@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom';
 import { Star, Heart } from 'lucide-react';
-
+import { memo } from 'react';
 import { useFavorites } from '../context/FavoritesContext';
 
 import './MovieCard.css';
@@ -72,4 +72,4 @@ function MovieCard({ movie }) {
 
 }
 
-export default MovieCard;
+export default memo(MovieCard);

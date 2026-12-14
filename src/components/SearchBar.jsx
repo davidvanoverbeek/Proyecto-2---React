@@ -9,6 +9,7 @@ function SearchBar({ onSearch }) {
     defaultValues: {
       query: '',
     },
+    mode: "onSubmit",
   });
 
   const submitForm = ({ query }) => {
@@ -17,25 +18,27 @@ function SearchBar({ onSearch }) {
 
   return (
     <form onSubmit={handleSubmit(submitForm)} className="search-form">
-      <input
-        type="text"
-        placeholder="Buscar películas..."
-        {...register('query', {
-          required: 'Escribe el nombre de una película.',
-          minLength: {
-            value: 2,
-            message: 'Escribe al menos 2 caracteres.',
-          },
-        })}
-      />
+      <div className="search-input-container">
+        <input
+          type="text"
+          placeholder="Buscar películas..."
+          {...register('query', {
+            required: 'Escribe el nombre de una película.',
+            minLength: {
+              value: 2,
+              message: 'Escribe al menos 2 caracteres.',
+            },
+          })}
+        />
+
+        {errors.query && (
+          <p className="form-error">{errors.query.message}</p>
+        )}
+      </div>
 
       <button type="submit" disabled={isSubmitting}>
         {isSubmitting ? 'Buscando...' : 'Buscar'}
       </button>
-
-      {errors.query && (
-        <p className="form-error">{errors.query.message}</p>
-      )}
     </form>
   );
 }

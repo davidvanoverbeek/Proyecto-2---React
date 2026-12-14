@@ -1,6 +1,9 @@
-import MovieCard from './MovieCard'
+import MovieCard from './MovieCard';
 
 function MovieGrid({ movies = [] }) {
+  if (movies.length === 0) {
+    return null;
+  }
 
   return (
     <div className="movie-grid">
@@ -11,7 +14,7 @@ function MovieGrid({ movies = [] }) {
         />
       ))}
     </div>
-  )
+  );
 }
 
-export default MovieGrid
+export default MovieGrid;

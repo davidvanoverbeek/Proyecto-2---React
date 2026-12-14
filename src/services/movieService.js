@@ -5,62 +5,70 @@ const BASE_URL = 'https://api.themoviedb.org/3';
 const OPTIONS = {
   method: 'GET',
   headers: {
-    accept: 'application/json'
+    accept: 'application/json',
+  },
+};
+
+// Función general para realizar peticiones a TMDB
+const fetchFromTMDB = async (endpoint, signal) => {
+  if (!API_KEY) {
+    throw new Error(
+      'No se ha encontrado la API Key de TMDB. Revisa tu archivo .env'
+    );
   }
+
+  const separator = endpoint.includes('?') ? '&' : '?';
+
+  const response = await fetch(
+    `${BASE_URL}${endpoint}${separator}api_key=${API_KEY}`,
+    {
+      ...OPTIONS,
+      signal,
+    }
+  );
+
+  if (!response.ok) {
+    throw new Error(
+      `Error al consultar TMDB (${response.status})`
+    );
+  }
+
+  return response.json();
 };
 
 // Obtener películas populares
-export const getPopularMovies = async () => {
-  const response = await fetch(
-    `${BASE_URL}/movie/popular?api_key=${API_KEY}&language=es-ES`,
-    OPTIONS
+export const getPopularMovies = (signal) => {
+  return fetchFromTMDB(
+    '/movie/popular?language=es-ES',
+    signal
   );
-
-  if (!response.ok) {
-    throw new Error('Error al obtener películas populares');
-  }
-
-  return response.json();
 };
 
 // Obtener películas en tendencia
-export const getTrendingMovies = async () => {
-  const response = await fetch(
-    `${BASE_URL}/trending/movie/week?api_key=${API_KEY}&language=es-ES`,
-    OPTIONS
+export const getTrendingMovies = (signal) => {
+  return fetchFromTMDB(
+    '/trending/movie/week?language=es-ES',
+    signal
   );
-
-  if (!response.ok) {
-    throw new Error('Error al obtener tendencias');
-  }
-
-  return response.json();
 };
 
 // Buscar películas
-export const searchMovies = async (query) => {
-  const response = await fetch(
-    `${BASE_URL}/search/movie?api_key=${API_KEY}&language=es-ES&query=${encodeURIComponent(query)}`,
-    OPTIONS
+export const searchMovies = (query, signal) => {
+  const params = new URLSearchParams({
+    language: 'es-ES',
+    query: query,
+  });
+
+  return fetchFromTMDB(
+    `/search/movie?${params.toString()}`,
+    signal
   );
-
-  if (!response.ok) {
-    throw new Error('Error al buscar películas');
-  }
-
-  return response.json();
 };
 
 // Obtener detalles de una película
-export const getMovieDetails = async (id) => {
-  const response = await fetch(
-    `${BASE_URL}/movie/${id}?api_key=${API_KEY}&language=es-ES`,
-    OPTIONS
+export const getMovieDetails = (id, signal) => {
+  return fetchFromTMDB(
+    `/movie/${id}?language=es-ES`,
+    signal
   );
-
-  if (!response.ok) {
-    throw new Error('Error al obtener los detalles');
-  }
-
-  return response.json();
 };

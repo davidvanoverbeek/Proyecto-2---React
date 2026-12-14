@@ -223,6 +223,19 @@ main {
   font-weight: 600;
 }
 
+.search-input-container {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.form-error {
+  color: #ff6b6b;
+  font-size: 0.85rem;
+  margin-top: 6px;
+  text-align: left;
+}
+
 .no-results {
   text-align: center;
   padding: 60px 20px;
@@ -483,4 +496,162 @@ main {
 
 .back-home:hover {
   background: #b80710;
+}
+
+/* =========================
+   RESPONSIVE DESIGN
+========================= */
+
+/* Tablets y pantallas medianas */
+@media (max-width: 1024px) {
+  .movie-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 20px;
+  }
+
+  .hero {
+    padding: 60px 5%;
+  }
+
+  .details-container {
+    padding: 35px 4%;
+  }
+
+  .details-content {
+    gap: 35px;
+  }
+}
+
+/* Móviles y tablets pequeñas */
+@media (max-width: 768px) {
+  .movie-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 15px;
+  }
+
+  .hero {
+    min-height: 350px;
+    padding: 45px 20px;
+  }
+
+  .hero-content {
+    max-width: 100%;
+  }
+
+  .hero h1 {
+    font-size: 2.2rem;
+  }
+
+  .explore-header {
+    padding: 45px 20px;
+  }
+
+  .details-content {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+
+  .details-poster {
+    width: 220px;
+  }
+
+  .details-info {
+    width: 100%;
+  }
+
+  .details-metadata,
+  .movie-genres {
+    justify-content: center;
+  }
+
+  .details-favorite-button {
+    margin: auto;
+  }
+
+  .details-backdrop {
+    min-height: auto;
+  }
+}
+
+/* Móviles */
+@media (max-width: 600px) {
+  .movie-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .movies-section {
+    padding: 25px 4%;
+  }
+
+  .favorites-page {
+    padding-top: 35px;
+  }
+
+  .hero {
+    min-height: 320px;
+    padding: 40px 18px;
+  }
+
+  .hero h1 {
+    font-size: 1.9rem;
+  }
+
+  .hero p {
+    font-size: 0.9rem;
+  }
+
+  .search-form {
+    flex-wrap: wrap;
+    padding: 10px;
+  }
+
+  .search-input-container {
+    flex: 1 1 100%;
+  }
+
+  .search-form input {
+    width: 100%;
+    min-height: 40px;
+  }
+
+  .search-form button {
+    width: 100%;
+  }
+
+  .details-container {
+    padding: 25px 18px;
+  }
+
+  .details-info h1 {
+    font-size: 1.9rem;
+  }
+
+  .details-metadata {
+    gap: 12px;
+  }
+
+  .not-found h1 {
+    font-size: 5rem;
+  }
+}
+
+/* Móviles pequeños */
+@media (max-width: 380px) {
+  .movie-grid {
+    gap: 8px;
+  }
+
+  .hero h1 {
+    font-size: 1.7rem;
+  }
+
+  .section-header h2 {
+    font-size: 17px;
+  }
+
+  .details-poster {
+    width: 190px;
+  }
 }

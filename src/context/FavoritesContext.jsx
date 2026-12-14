@@ -1,16 +1,25 @@
-import { createContext, useContext, useState, useEffect } from 'react';
+import {
+  createContext,
+  useContext,
+  useState,
+  useEffect,
+  useMemo
+} from 'react';
 
-const FavoritesContext = createContext();
+const FavoritesContext = createContext(null);
 
 export function FavoritesProvider({ children }) {
 
   const [favorites, setFavorites] = useState(() => {
-    const savedFavorites = localStorage.getItem('moviehub-favorites');
+    try {
+      const savedFavorites = localStorage.getItem('moviehub-favorites');
 
-    return savedFavorites ? JSON.parse(savedFavorites) : [];
+      return savedFavorites ? JSON.parse(savedFavorites) : [];
+    } catch {
+      return [];
+    }
   });
 
-  // Guardar favoritos en localStorage
   useEffect(() => {
     localStorage.setItem(
       'moviehub-favorites',
@@ -18,49 +27,47 @@ export function FavoritesProvider({ children }) {
     );
   }, [favorites]);
 
-  // Añadir o eliminar favoritos
   const toggleFavorite = (movie) => {
-
     setFavorites((previousFavorites) => {
-
       const exists = previousFavorites.some(
         (favorite) => favorite.id === movie.id
       );
 
-      if (exists) {
-        return previousFavorites.filter(
-          (favorite) => favorite.id !== movie.id
-        );
-      }
-
-      return [...previousFavorites, movie];
-
+      return exists
+        ? previousFavorites.filter(
+            (favorite) => favorite.id !== movie.id
+          )
+        : [...previousFavorites, movie];
     });
-
   };
 
-  // Comprobar si una película es favorita
   const isFavorite = (movieId) => {
     return favorites.some(
       (movie) => movie.id === movieId
     );
   };
 
+  const contextValue = useMemo(() => ({
+    favorites,
+    toggleFavorite,
+    isFavorite
+  }), [favorites]);
+
   return (
-    <FavoritesContext.Provider
-      value={{
-        favorites,
-        toggleFavorite,
-        isFavorite
-      }}
-    >
+    <FavoritesContext.Provider value={contextValue}>
       {children}
     </FavoritesContext.Provider>
   );
-
 }
 
-// Hook personalizado para consumir el contexto
 export function useFavorites() {
-  return useContext(FavoritesContext);
+  const context = useContext(FavoritesContext);
+
+  if (!context) {
+    throw new Error(
+      'useFavorites debe utilizarse dentro de FavoritesProvider'
+    );
+  }
+
+  return context;
 }

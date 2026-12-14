@@ -15,6 +15,8 @@ function useMovies() {
 
   useEffect(() => {
 
+    const controller = new AbortController();
+
     const fetchMovies = async () => {
 
       try {
@@ -23,8 +25,8 @@ function useMovies() {
         setError(null);
 
         const [popular, trending] = await Promise.all([
-          getPopularMovies(),
-          getTrendingMovies()
+          getPopularMovies(controller.signal),
+          getTrendingMovies(controller.signal)
         ]);
 
         setPopularMovies(popular.results);
@@ -32,17 +34,25 @@ function useMovies() {
 
       } catch (error) {
 
-        setError(error.message);
+        if (error.name !== 'AbortError') {
+          setError(error.message);
+        }
 
       } finally {
 
-        setLoading(false);
+        if (!controller.signal.aborted) {
+          setLoading(false);
+        }
 
       }
 
     };
 
     fetchMovies();
+
+    return () => {
+      controller.abort();
+    };
 
   }, []);
 

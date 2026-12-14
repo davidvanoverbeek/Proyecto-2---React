@@ -1,14 +1,24 @@
-import React from 'react'
-import ReactDOM from 'react-dom/client'
-import { BrowserRouter } from 'react-router-dom'
+import React from 'react';
+import ReactDOM from 'react-dom/client';
+import { BrowserRouter } from 'react-router-dom';
 
-import App from './App'
-import './styles/global.css'
+import App from './App';
+import { FavoritesProvider } from './context/FavoritesContext';
+
+import './styles/global.css';
 
 ReactDOM.createRoot(document.getElementById('root')).render(
+
   <React.StrictMode>
+
     <BrowserRouter>
-      <App />
+
+      <FavoritesProvider>
+        <App />
+      </FavoritesProvider>
+
     </BrowserRouter>
+
   </React.StrictMode>
-)
+
+);

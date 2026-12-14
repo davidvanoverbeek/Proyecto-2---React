@@ -54,3 +54,28 @@
   font-size: 12px;
   color: #888;
 }
+
+.favorite-button {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  width: 36px;
+  height: 36px;
+  border: none;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.8);
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: 0.3s;
+}
+
+.favorite-button:hover {
+  transform: scale(1.15);
+  background: #333;
+}
+
+.favorite-button.selected {
+  color: #e50914;
+}

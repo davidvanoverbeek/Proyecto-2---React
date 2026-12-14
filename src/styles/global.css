@@ -25,3 +25,13 @@ button {
 main {
   min-height: 80vh;
 }
+
+.footer {
+  background: #17171d;
+  border-top: 1px solid #292930;
+  padding: 30px 20px;
+  text-align: center;
+  color: #888;
+  font-size: 13px;
+  line-height: 2;
+}

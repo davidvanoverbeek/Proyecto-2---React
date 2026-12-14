@@ -445,3 +445,42 @@ main {
   font-size: 13px;
   line-height: 2;
 }
+
+.not-found {
+  min-height: 65vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 40px 20px;
+}
+
+.not-found h1 {
+  font-size: 7rem;
+  color: #e50914;
+  margin-bottom: 10px;
+}
+
+.not-found h2 {
+  font-size: 2rem;
+  margin-bottom: 15px;
+}
+
+.not-found p {
+  color: #aaa;
+  margin-bottom: 25px;
+}
+
+.back-home {
+  background: #e50914;
+  color: white;
+  padding: 12px 24px;
+  border-radius: 6px;
+  text-decoration: none;
+  transition: background 0.3s;
+}
+
+.back-home:hover {
+  background: #b80710;
+}
